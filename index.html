@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prin135 To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>To-Do List</h1>
+
+      <form id="todo-form" class="todo-add">
+        <input id="todo-input" type="text" required maxlength="200"
+               placeholder="What needs to be done?" aria-label="Task">
+        <input id="hours-input" type="number" min="0" step="0.25"
+               placeholder="0" aria-label="Estimated hours">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+
+      <div class="filter-sec">
+        <div class="filters">
+          <button type="button" class="filter active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="active">Active</button>
+          <button type="button" class="filter" data-filter="completed">Completed</button>
+        </div>
+        <button type="button" id="toggle-all" class="mark-all">Mark all done</button>
+      </div>
+
+      <ul id="todo-list" class="list"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <div class="footer">
+        <div class="footer-top">
+          <span id="todo-count"></span>
+          <button type="button" id="clear-completed" class="clear-btn">Clear completed</button>
+        </div>
+
+        <div class="guide">
+          <p>Easy: up to 2h · Medium: over 2h · Hard: over 4h.</p>
+          <p>Double-click a task to edit its text.
+             Double-click a difficulty label to edit hours.
+             Press Enter to save and Esc to cancel.</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
